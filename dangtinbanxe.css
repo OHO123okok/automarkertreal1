@@ -1,0 +1,30 @@
+:root {
+    --primary: #e74c3c; /* Xanh hiện đại thay cho cam truyền thống */
+    --bg-main: #f8fafc;
+    --dark: #0f172a;
+    --border: #e2e8f0;
+}
+
+body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg-main); color: var(--dark); padding: 50px 0; }
+.container-small { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+
+.header-box { text-align: center; margin-bottom: 40px; }
+.header-box h1 { font-size: 32px; font-weight: 800; margin-bottom: 10px; }
+
+/* Form Style */
+.pro-form { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+
+.form-section h3 { font-size: 16px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; color: var(--primary); }
+.input-group { margin-bottom: 20px; }
+.input-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.input-group input, .input-group textarea { width: 100%; padding: 14px; border: 1.5px solid var(--border); border-radius: 10px; outline: none; transition: 0.3s; font-family: inherit; }
+.input-group input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1); }
+
+/* Button Style */
+.btn-submit { width: 100%; padding: 18px; background: var(--dark); color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 20px;}
+.btn-submit:hover { background: var(--primary); transform: translateY(-2px); }
+
+@media (max-width: 768px) {
+    .form-grid { grid-template-columns: 1fr; gap: 0; }
+}

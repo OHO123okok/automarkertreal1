@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoMarket - Trang Chủ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <header id="mainHeader">
+        <div class="container navbar">
+            <div class="logo"><a href="index.html">Auto<span>Market.</span></a></div>
+            <div class="menu-toggle" id="mobileMenuBtn"><i class="fa-solid fa-bars"></i></div>
+            <ul class="nav-links">
+                <li><a href="index.html" style="color: var(--primary);">Trang Chủ</a></li>
+                <li><a href="cars.html">Mua Xe</a></li>
+                <li><a href="dangtinbanxe.html" id="navPostLink">Đăng Tin</a></li>
+                <li>
+                    <a href="#" id="cartBtn"><i class="fa-solid fa-cart-shopping"></i> Giỏ hàng <span id="cartCount">0</span></a>
+                </li>
+                <li><a href="#adminManageSection" id="navManageLink" class="d-none admin-badge"><i class="fa-solid fa-list-check"></i> Quản Lý</a></li>
+                <li><a href="#adminSection" id="navAdminLink" class="d-none admin-badge"><i class="fa-solid fa-shield-halved"></i> Quản Trị</a></li>
+                
+                <li><a href="#" id="loginBtn"><i class="fa-regular fa-user"></i> Đăng Nhập</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Hệ Sinh Thái Ô Tô <span>Số 1 Việt Nam</span></h1>
+            <p>Mua bán, định giá và thu cũ đổi mới ô tô uy tín, minh bạch.</p>
+        </div>
+    </section>
+
+    <section class="listings">
+        <div class="container">
+            <div class="section-title">
+                <h2>Xe Đang HOT</h2>
+                <p>Những mẫu xe nổi bật đã qua kiểm định khắt khe</p>
+            </div>
+            <div class="cars-list-grid" id="carsGrid"></div>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="carDetailModal">
+        <div class="detail-box">
+            <span class="close-detail" id="closeDetailBtn">&times;</span>
+            <div class="detail-img-col"><img id="modalImg" src="" alt="Car"></div>
+            <div class="detail-info-col">
+                <div class="dt-brand" id="modalBrand">Hãng xe</div>
+                <h2 class="dt-title" id="modalTitle">Tên Xe</h2>
+                <div class="dt-price" id="modalPrice">0 Triệu VND</div>
+                <div class="car-specs-mini" style="margin-bottom: 25px;">
+                    <div class="spec-item"><i class="fa-solid fa-gas-pump"></i> <span id="modalFuel">Xăng</span></div>
+                    <div class="spec-item"><i class="fa-solid fa-gears"></i> <span id="modalGear">Tự động</span></div>
+                    <div class="spec-item"><i class="fa-solid fa-tag"></i> <span id="modalStatus">Xe Cũ</span></div>
+                </div>
+                <div class="dt-seller">
+                    <div class="dt-seller-avatar"><i class="fa-solid fa-user-tie"></i></div>
+                    <div>
+                        <p style="margin:0; font-size:12px;">Được bán bởi</p>
+                        <strong id="modalSeller">AutoMarket Official</strong>
+                    </div>
+                </div>
+                <div class="dt-actions">
+                    <button class="btn-add-cart" id="btnAddCartModal"><i class="fa-solid fa-cart-plus"></i> Thêm Vào Giỏ</button>
+                    <button class="btn-buy-now" id="btnBuyNowModal"><i class="fa-solid fa-bolt"></i> Mua Ngay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="cartModal">
+        <div class="detail-box" style="max-width: 500px; padding: 30px; flex-direction: column;">
+            <span class="close-detail" id="closeCartBtn">&times;</span>
+            <h2 style="margin-bottom: 20px;"><i class="fa-solid fa-cart-shopping" style="color: #ff4d00;"></i> Giỏ Hàng</h2>
+            <div id="cartItemsList" style="max-height: 320px; overflow-y: auto;"></div>
+            <div style="margin-top: 20px; border-top: 2px solid #f1f5f9; padding-top: 20px;">
+                <h3 style="display: flex; justify-content: space-between;">Tổng: <span id="cartTotalPrice" style="color:#ff4d00;">0 VND</span></h3>
+                <button class="btn-buy-now" id="btnCheckout" style="width: 100%; margin-top: 15px;">Thanh Toán Ngay</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="authModal">
+        <div class="detail-box auth-box">
+            <span class="close-detail" id="closeAuthModal">&times;</span>
+            
+            <div class="admin-hint">
+                <i class="fa-solid fa-circle-info"></i>
+                <span><strong>Admin:</strong> admin@automarket.com | <strong>MK:</strong> admin123</span>
+            </div>
+            
+            <h2 id="authTitle" style="text-align: center; margin-bottom: 20px;">Đăng Nhập</h2>
+            <form id="authForm">
+                <div class="form-group"><input type="email" id="email" placeholder="Email" required></div>
+                <div class="form-group"><input type="password" id="password" placeholder="Mật khẩu" required></div>
+                <div class="auth-action-buttons">
+                    <button type="button" id="btnPrimaryAuth" class="btn-buy-now" style="flex: 1.5;">Đăng Nhập</button>
+                    <button type="button" id="btnSecondaryAuth" class="btn-add-cart">Đăng Ký</button>
+                </div>
+            </form>
+
+            <div class="social-login-divider"><span>Hoặc</span></div>
+            <button id="btnGoogle" class="btn-social btn-google" type="button" style="background: #212121; color: white;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" style="width: 20px; height: 20px;"> 
+                Tiếp tục với Google
+            </button>
+        </div>
+    </div>
+    <section class="admin-section d-none" id="adminSection">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: #e74c3c;"><i class="fa-solid fa-shield-halved"></i> Bảng Quản Trị Admin</h2>
+                <p>Duyệt các tin đăng chờ xuất bản</p>
+            </div>
+            <div class="table-wrapper" style="overflow-x: auto;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Hình Ảnh</th>
+                            <th>Thông Tin Xe</th>
+                            <th>Giá (Triệu VND)</th>
+                            <th>Thao Tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-manage-section d-none" id="adminManageSection">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: #ff4d00;"><i class="fa-solid fa-list-check"></i> Quản Lý Sản Phẩm</h2>
+                <p>Quản lý toàn bộ xe đang hiển thị trên Website</p>
+            </div>
+            <div class="table-wrapper" style="overflow-x: auto;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Hình Ảnh</th>
+                            <th>Thông Tin Xe</th>
+                            <th>Giá (Triệu VND)</th>
+                            <th>Thao Tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="manageTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="main-footer">
+        <div class="container"><div class="footer-bottom">&copy; 2026 AutoMarket.</div></div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

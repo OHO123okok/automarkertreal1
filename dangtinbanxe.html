@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>AutoMarket - Đăng Tin Bán Xe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="dangtinbanxe.css">
+</head>
+<body>
+
+    <section class="post-page">
+        <div class="container-small">
+            <div class="header-box">
+                <h1>Đăng tin bán xe</h1>
+                <p>Điền thông tin chi tiết để tiếp cận hàng nghìn khách hàng.</p>
+            </div>
+
+            <form id="proListingForm" class="pro-form">
+                <div class="form-grid">
+                    <div class="form-section">
+                        <h3><i class="fa-solid fa-car"></i> Thông tin cơ bản</h3>
+                        <div class="input-group">
+                            <label>Hãng xe</label>
+                            <input type="text" id="brand" placeholder="Ví dụ: Mercedes" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Dòng xe</label>
+                            <input type="text" id="model" placeholder="Ví dụ: C200" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Giá bán (Triệu VNĐ)</label>
+                            <input type="number" id="price" placeholder="Ví dụ: 1500" required>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fa-solid fa-image"></i> Hình ảnh & Mô tả</h3>
+                        <div class="input-group">
+                            <label>Link hình ảnh (URL)</label>
+                            <input type="text" id="imageUrl" placeholder="Dán link ảnh xe của bạn vào đây" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Mô tả chi tiết</label>
+                            <textarea id="description" rows="4" placeholder="Tình trạng xe, lịch sử bảo dưỡng..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <span class="btn-text">Đăng tin ngay</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <script src="dangtinbanxe.js"></script>
+</body>
+</html>
